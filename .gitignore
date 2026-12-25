@@ -11,3 +11,5 @@
 *.tmp
 # tmp mac finder dirs
 *DS_Store
+book.html
+book.pdf

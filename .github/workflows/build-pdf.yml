@@ -1,0 +1,24 @@
+name: Build PDL Book PDF
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build styled HTML and PDF (TOC, Glossary, Index)
+        run: perl make_book.pl --format pdf --output book.pdf
+
+      - name: Upload book.pdf and book.html artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdl-book-pdf
+          path: |
+            book.pdf
+            book.html
